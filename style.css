@@ -1,0 +1,350 @@
+:root {
+    --primary: #cc4844;
+    --white: #ffffff;
+    --dark: #040404;
+    --light: #eaeaea;
+    --glass: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.12);
+}
+
+html {
+    overflow-x: hidden;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(204, 72, 68, 0.14),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(255,255,255,0.04),
+            transparent 20%
+        ),
+
+        linear-gradient(
+            135deg,
+            #0f0f0f,
+            #161616,
+            #101010
+        );
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 50px 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero {
+    min-height: 70vh;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+.logo-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.logo {
+    width: 100%;
+    max-width: 320px;
+    filter:
+        drop-shadow(0px 10px 25px rgba(0,0,0,0.4));
+    transition: 0.4s ease;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.small-title {
+    color: var(--primary);
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.hero-text h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 25px;
+    color: var(--white);
+}
+
+.hero-description {
+    color: #d4d4d4;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.about-card {
+    background:
+      linear-gradient(
+          135deg,
+          rgba(255,255,255,0.10),
+          rgba(255,255,255,0.04)
+      );
+
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 50px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-card::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background:
+        radial-gradient(
+            rgba(204, 72, 68, 0.18),
+            transparent 70%
+        );
+    top: -100px;
+    right: -100px;
+    z-index: -1;
+}
+
+.hero {
+    overflow: hidden;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background:
+        radial-gradient(
+            rgba(204, 72, 68, 0.10),
+            transparent 70%
+        );
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.about-card:hover {
+    transform: translateY(-4px);
+}
+
+.card-header {
+    margin-bottom: 45px;
+}
+
+.card-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    margin-bottom: 14px;
+}
+
+.line {
+    width: 90px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 999px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.info-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 30px;
+    transition: 0.3s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-5px);
+    border-color: rgba(204, 72, 68, 0.4);
+}
+
+.info-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+    color: var(--primary);
+}
+
+.info-box p {
+    color: #d6d6d6;
+    line-height: 1.8;
+    font-size: 0.97rem;
+}
+
+.service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.service-tags span {
+    background: rgba(204, 72, 68, 0.12);
+    border: 1px solid rgba(204, 72, 68, 0.3);
+    color: var(--white);
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    transition: 0.3s ease;
+}
+
+.service-tags span:hover {
+    background: rgba(204, 72, 68, 0.2);
+    transform: translateY(-2px);
+}
+
+.facebook-section {
+    margin-top: 45px;
+}
+
+.facebook-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    background: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.facebook-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 10px 25px rgba(204, 72, 68, 0.35);
+}
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    color: #bdbdbd;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        min-height: auto;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .hero-text h1 {
+        font-size: 3rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+      gap: 35px;
+    }
+    .facebook-section {
+      display: flex;
+      justify-content: center;
+    }
+    .about-card {
+        padding: 30px 22px;
+    }
+    .container {
+        padding: 30px 18px;
+    }
+    .hero-text h1 {
+        font-size: clamp(2rem, 7vw, 2.6rem);
+    }
+    .card-header h2 {
+        font-size: 1.8rem;
+    }
+    .service-tags {
+        justify-content: center;
+    }
+    .service-tags span {
+        white-space: nowrap;
+    }
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
